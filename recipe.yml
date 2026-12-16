@@ -1,0 +1,38 @@
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# Apex OS (kod adı) — Fedora Atomic / KDE Plasma tabanlı özel imaj
+# DURUM: Test edilmemiş ilk taslak. İlk derlemede hata çıkarsa Actions günlüğünü paylaşın.
+name: apex-os
+description: Apex OS - sade, dayatmasız, geri alınabilir KDE Plasma masaüstü
+base-image: ghcr.io/ublue-os/kinoite-main
+# 'latest' başlangıç için; kararlı sürüm çıkınca belirli bir Fedora sürümüne sabitleyin.
+image-version: latest
+
+modules:
+  # Kendi dosyalarımız (files/system -> /)
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  # Sistem paketleri: Türkçe dil desteği + akıllı kart/e-imza altyapısı
+  - type: dnf
+    install:
+      packages:
+        - langpacks-tr
+        - hunspell-tr
+        - pcsc-lite
+        - pcsc-lite-ccid
+        - opensc
+
+  # Varsayılan uygulamalar (Flatpak, sandbox içinde)
+  - type: default-flatpaks
+    notify: true
+    system:
+      install:
+        - org.mozilla.firefox
+        - com.usebottles.bottles
+        - org.libreoffice.LibreOffice
+        - com.github.tchx84.Flatseal
+
+  # İmaj imzalama (cosign). Anahtar kurulumu README.md içinde.
+  - type: signing

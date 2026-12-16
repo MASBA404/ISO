@@ -1,0 +1,5 @@
+APEX OS - KURTARMA REHBERI
+Güncelleme sonrası sistem açılmıyorsa:
+1) Bilgisayarı açarken önyükleme menüsünde bir önceki sürümü seçin.
+2) Açıldıktan sonra terminalde:  rpm-ostree rollback   (sonra yeniden başlatın)
+Disk şifreleme kurtarma anahtarınızı güvenli bir yerde saklayın.
